@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ամփոփիչ աշխատանք</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <div class="logo">💻</div>
+    <div>
+      <h1>ԹՎԱՅԻՆ ԳՐԱԳԻՏՈՒԹՅՈՒՆ<br>ԵՎ<br>ՀԱՄԱԿԱՐԳՉԱՅԻՆ ԳԻՏՈՒԹՅՈՒՆ</h1>
+      <p>Ամփոփիչ աշխատանք</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ԳԼԽԱՎՈՐ ԷՋ -->
+    <section id="home" class="screen active">
+
+      <div class="welcome">
+        
+      
+        <p>Լրացրո՛ւ տվյալներդ։</p>
+      </div>
+
+      <div class="student-form">
+        <h2>📝 Աշակերտի տվյալներ</h2>
+
+        <div class="form-grid">
+
+          <div class="form-field">
+            <label for="firstName">Անուն *</label>
+            <input type="text" id="firstName"
+                   placeholder="Մուտքագրիր անունը" required>
+          </div>
+
+          <div class="form-field">
+            <label for="lastName">Ազգանուն *</label>
+            <input type="text" id="lastName"
+                   placeholder="Մուտքագրիր ազգանունը" required>
+          </div>
+
+          <div class="form-field">
+            <label for="className">Դասարան *</label>
+            <input type="text" id="className"
+                   placeholder="Օրինակ՝ 7Ա" required>
+          </div>
+
+        </div>
+
+        <p id="formError" class="form-error"></p>
+        <p class="form-note">* Բոլոր դաշտերի լրացումը պարտադիր է։</p>
+      </div>
+
+      <div class="topics-info">
+        <h2>📚 Ամփոփիչ աշխատանքի թեմաները</h2>
+
+        <div class="topic-grid">
+
+          <div class="topic-card">
+            <span>🛡️</span>
+            <h3>Թեմա 1</h3>
+            <p>Էլեկտրոնային ապահովություն</p>
+          </div>
+
+          <div class="topic-card">
+            <span>📧</span>
+            <h3>Թեմա 2</h3>
+            <p>Էլեկտրոնային փոստ</p>
+
+          </div>
+
+          <div class="topic-card">
+            <span>©️</span>
+            <h3>Թեմա 3</h3>
+            <p>Հեղինակային իրավունք</p>
+            
+          </div>
+
+          <div class="topic-card">
+            <span>📁</span>
+            <h3>Թեմա 4</h3>
+            <p>Թղթապանակներ և ֆայլեր</p>
+            
+          </div>
+
+          <div class="topic-card topic-wide">
+            <span>🎨</span>
+            <h3>Թեմա 5</h3>
+            <p>Աշխատում ենք թվային գործիքներով</p>
+            
+          </div>
+
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>⚠️ Ուշադրությո՛ւն</strong>
+        <p>Ամփոփիչ աշխատանքը ներառում է բոլոր 5 թեմաները՝ 40 հարցով։ Վերջնական գնահատականը կհաշվարկվի միայն բոլոր հարցերին պատասխանելուց հետո։</p>
+      </div>
+
+      <button class="final-button" onclick="startGame()">
+        🏆 ՍԿՍԵԼ ԱՄՓՈՓԻՉ ԱՇԽԱՏԱՆՔԸ
+      </button>
+
+    </section>
+
+    <!-- ԱՇԽԱՏԱՆՔԻ ԷՋ -->
+    <section id="game" class="screen">
+
+      <div class="game-top">
+        <button class="back-button" onclick="goHome()">← Ելք</button>
+        <span id="topicName"></span>
+        <span class="score">⭐ <b id="score">0</b></span>
+      </div>
+
+      <div class="student-strip" id="studentStrip"></div>
+
+      <div class="progress-info">
+        <span id="questionCount"></span>
+        <span id="percent">0%</span>
+      </div>
+
+      <div class="progress-bar">
+        <div id="progress"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-icon">🧠</div>
+        <div class="question-label">ԳԻՏԵԼԻՔՆԵՐԻ ՍՏՈՒԳՈՒՄ</div>
+
+        <h2 id="question"></h2>
+
+        <p class="instruction">Ընտրի՛ր մեկ ճիշտ պատասխան։</p>
+
+        <div id="answers" class="answers"></div>
+        <div id="feedback" class="feedback"></div>
+
+        <button id="nextBtn" class="next-button"
+                onclick="nextQuestion()" disabled>
+          Հաջորդ հարցը →
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ԱՐԴՅՈՒՆՔՆԵՐԻ ԷՋ -->
+    <section id="result" class="screen">
+
+      <div class="result-card">
+
+        <div id="resultIcon" class="result-icon">🏆</div>
+        <h2 id="resultTitle"></h2>
+        <p id="resultMessage"></p>
+
+        <div class="student-result">
+          <h3>Աշակերտի տվյալներ</h3>
+          <p id="resultStudent"></p>
+          <p id="resultClass"></p>
+        </div>
+
+        <div class="result-score">
+          <span>Ընդհանուր վաստակած միավորներ</span>
+          <strong id="finalScore"></strong>
+          <small id="finalPercent"></small>
+        </div>
+
+        <div class="grade-box">
+          <span>ՎԵՐՋՆԱԿԱՆ ԳՆԱՀԱՏԱԿԱՆ</span>
+          <strong id="finalGrade">-</strong>
+          <small>10 միավորային համակարգով</small>
+        </div>
+
+        <div class="result-details">
+          <div>
+            <span>✅</span>
+            <strong id="correctCount">0</strong>
+            <small>Ճիշտ</small>
+          </div>
+
+          <div>
+            <span>❌</span>
+            <strong id="wrongCount">0</strong>
+            <small>Սխալ</small>
+          </div>
+
+          <div>
+            <span>📝</span>
+            <strong id="totalCount">0</strong>
+            <small>Ընդհանուր հարց</small>
+          </div>
+        </div>
+
+        <div class="result-level">
+          <p>Գիտելիքների մակարդակ</p>
+          <div class="level-track">
+            <div id="levelBar"></div>
+          </div>
+          <strong id="levelText"></strong>
+        </div>
+
+        <button class="final-button" onclick="goHome()">
+          🔄 Վերադառնալ գլխավոր էջ
+        </button>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Հիշի՛ր գիտելիքը քո ամենաուժեղ գործիքն է։</p>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
